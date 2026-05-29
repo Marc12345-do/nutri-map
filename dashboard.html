@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri MAP</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+
+            <h1>Nutri MAP</h1>
+
+            <div>
+
+                <span id="usuario"></span>
+
+                <button id="logout">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h2>Preregistro de Paciente e IMC</h2>
+
+                <form id="pacienteForm">
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Nombre del paciente"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="edad"
+                        placeholder="Edad"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="peso"
+                        placeholder="Peso"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="altura"
+                        placeholder="Altura"
+                        required
+                    >
+
+                    <button type="submit">
+                        Calcular e Incorporar Paciente
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Monitoreo de Pacientes</h2>
+                <button id="btnEliminarPacientes">
+    Eliminar Pacientes
+</button>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Edad</th>
+                            <th>Peso</th>
+                            <th>Altura</th>
+                            <th>IMC</th>
+                            <th>Dx</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaPacientes"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Evolución e Historial Clínico</h2>
+
+            <form id="consultaForm">
+
+                <select id="pacienteSelect" required>
+
+                    <option value="">
+                        Selecciona paciente
+                    </option>
+
+                </select>
+
+                <input type="date" id="fecha" required>
+
+                <input type="time" id="hora" required>
+
+                <textarea
+                    id="evolucion"
+                    placeholder="Evolución"
+                    required
+                ></textarea>
+
+                <textarea
+                    id="plan"
+                    placeholder="Plan alimenticio"
+                    required
+                ></textarea>
+
+                <button type="submit" id="btnGuardar">
+                    Guardar Consulta
+                </button>
+
+            </form>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Evolución</th>
+                        <th>Plan</th>
+                        <th>Editar</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="tablaConsultas"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/guard.js"></script>
+
+    <script type="module" src="./js/pacientes.js"></script>
+
+    <script type="module" src="./js/consultas.js"></script>
+
+</body>
+</html>
